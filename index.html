@@ -1,0 +1,139 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lEdXCd0YxVal7SeMqtPi+dmZmCQDnX0Bv1Vs7mFUGDk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baht Pulse｜タイ暮らしの家計健診</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#13383b;font:16px/1.55 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:20px 16px 70px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}button,input,select{font:inherit;color:inherit;border:1px solid #cad9dc;border-radius:12px;background:white;padding:10px;min-height:46px;min-width:0}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(.94)}input,select{width:100%}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%2314383b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:30px}
+header b{font-size:22px;letter-spacing:-1px}header svg{vertical-align:middle;margin-right:6px}small,.sub,label{font-size:14px;color:#49666c}small{display:block}nav{margin:20px 0 12px}nav button{width:46px;font-size:22px;padding:4px}h2{font-size:18px;margin:0 0 14px}section,article,details{background:white;padding:20px;border-radius:20px;margin-bottom:14px;box-shadow:0 2px 5px #12353608}article{background:#073d40;color:white;position:relative;overflow:hidden;padding:23px}article small{color:#cdf0e9}article svg{position:absolute;right:0;top:6px;width:37%}strong{display:block;font-size:clamp(30px,6vw,44px);letter-spacing:-1px;position:relative;line-height:1.45}article .row{border-top:1px solid #ffffff33;padding-top:13px;margin-top:14px;flex-wrap:wrap}article b{font-size:19px;color:#cbfa87}#mode{font-size:14px}.primary{background:#c0f575;color:#113939;border:0;width:100%;font-size:18px;padding:14px;margin-bottom:14px}.chip{background:#d7f6eb;border:0;color:#075e50;font-size:14px}.line{height:10px;border-radius:8px;background:#edf2f3;margin:6px 0 14px;overflow:hidden}.line i{display:block;height:100%;background:#008677;border-radius:8px}summary{cursor:pointer;font-weight:bold}dialog{border:0;border-radius:22px;width:min(440px,96%);padding:20px;color:inherit}dialog::backdrop{background:#00282ab0}label{display:block;margin:10px 0}form .row>*{flex:1}#amt{font-size:26px;font-weight:bold}#list button{width:100%;border:0;border-radius:0;border-top:1px solid #e2eaeb;padding:12px 0;text-align:left}#list b{white-space:nowrap}.mint{background:#e2f5ee}.bad{color:#ae3121}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair button{font-size:14px}#hint{font-size:14px;background:#fff0cb;padding:10px 14px;border-radius:12px;margin-top:14px}#hint:empty{display:none}p{margin:8px 0 14px}#note{margin:14px 0}#history{overflow:auto}table{font-size:14px;width:100%;text-align:right;border-collapse:collapse}th,td{padding:9px 3px;border-bottom:1px solid #dee8e8;white-space:nowrap}th:first-child,td:first-child{text-align:left}#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:white;background:#073d40;border-radius:16px;padding:12px;white-space:nowrap}#toast:empty{display:none}
+@media(min-width:760px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}main{padding-top:32px}nav{justify-content:center;gap:30px}}@media(max-width:380px){main{padding:14px 10px}section,article{padding:15px}header b{font-size:19px}header small{font-size:12px}}
+</style>
+<main><header><div><b><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#073d40"/><path d="M3 19H10L14 9L20 27L24 16L27 19H33" stroke="#c0f575" stroke-width="2.5" fill="none"/></svg>Baht Pulse</b><small>タイ暮らしの家計健診</small></div><button id="mode" class="chip" data-action="toggleMode()"></button></header>
+<details style="margin-top:14px"><summary>プライバシーと削除方法</summary>
+<p>この版はタイでの個人用です。金額・日付・費目・支払区分・必要度・月額設定はこのブラウザの保存領域に暗号化して保存します。解錠中は画面とメモリ上で読めます。合言葉はアプリに保存しません。</p>
+<p>アプリに家計記録を外部送信する処理、広告、アクセス解析、AI・銀行連携はありません。サイト配信のためGitHubにはIPアドレスなどが届きます。閲覧者を限定する仕組みはありません。</p>
+<p>本番画面で「ロック」を押すと見本に戻ります。共有端末は避け、離席時はロックしてください。ブラウザ拡張や端末の侵害、配信コードの改変までは防げません。</p>
+<p>下の「この端末の記録を削除」でこのブラウザの本版の保存項目だけを削除します。控え、旧版、他の端末、クラウドに同期されたファイルは別に削除してください。問い合わせには金額や合言葉を含めず、配布者にご連絡ください。</p>
+<button class="bad" data-action="wipe">この端末の記録を削除</button></details><div id="hint"></div><nav><button aria-label="前月" data-action="move(-1)">‹</button><b id="month"></b><button aria-label="翌月" data-action="move(1)">›</button></nav>
+<div class="grid"><div><article><svg viewBox="0 0 160 110"><circle cx="99" cy="55" r="43" stroke="#20605d" stroke-width="10" fill="none"/><circle id="arc" cx="99" cy="55" r="43" stroke="#bcf679" stroke-width="10" transform="rotate(-90 99 55)" fill="none"/><path d="M0 56H74L83 45L93 72L106 32L115 56H160" fill="none" stroke="#78d6ba" stroke-width="3"/></svg>
+<small>タイでの生活費</small><strong id="total"></strong><small id="days"></small><div class="row"><div><small>入金</small><b id="inc"></b></div><div><small>月間収支</small><b id="net"></b></div></div><small id="out"></small></article>
+<button class="primary" data-action="edit()">＋　今日の記録</button>
+<section class="mint"><div class="row"><b>最低生活費の目安</b><button class="chip" data-action="plan()">設定</button></div><strong id="floor"></strong><div id="base"></div><div class="line"><i id="meter"></i></div><small id="tip"></small></section>
+<section><h2>何に使った？</h2><div id="bars"></div><small id="well"></small></section></div>
+<div><section><div class="row"><h2>記録一覧</h2><small>タップで修正</small></div><div id="list"></div></section>
+<section><h2>半年のキャッシュフロー</h2><div id="history"></div><small>単位はバーツ。収支は入金から生活費とその他の出金を引いた額です。入金未登録の月は「—」で表示します。</small></section>
+<details><summary>使い方と集計ルール</summary><p>毎晩、銀行アプリのQR決済履歴を見ながら金額と費目を記録。まとめるなら同じ日・費目・必要度ごとに合計します。銀行との自動連携はありません。</p><p>毎月の家賃や食費など、自分に欠かせない支払いを「必須」に。ジム代も自分で決めてOK。最低生活費は設定した月額の合計です。ひと月分の必須実績を見て更新しましょう。</p><p>入金は手取りなど、タイ側に入ったお金。日本への送金は「送金など」に入れると生活費から外れ、収支には反映されます。自分のタイ口座間の振替やATM引き出しは記録不要。カードは購入時に記録し、引落時は二重に入れないでください。収支は記録ベースで口座残高とは異なります。</p><p>円での取引は実際に動いたバーツ額で記録。日付はタイ時間です。リングは生活費に占める必須分を示します。</p></details>
+<details><summary>保存とバックアップ</summary><p>記録はこのブラウザ内だけに保存。別端末には同期しません。履歴の消去やファイルの移動で読めなくなる場合があります。定期的に控えを保存してください。本番の記録と控えは同じ合言葉で暗号化します。復元は保存データがないブラウザで行います。</p><div class="pair"><button data-action="backup()">控えを保存</button><button data-action="document.getElementById('file').click()">新規復元</button></div><input hidden id="file" type="file" accept=".json"></details></div></div>
+<small>THB　 /　暗号化版 2.0　 /　銀行情報の入力は不要です</small></main>
+<dialog id="gate"><form id="unlock" autocomplete="off"><h2 id="gt"></h2><p id="desc"></p><label>合言葉<input id="pw" autocomplete="off" type="password" required maxlength="256"></label><label id="repeat">もう一度入力<input type="password" id="pw2" autocomplete="off" maxlength="256"></label><p role="alert" class="bad" id="err"></p><button id="go" class="primary">開く</button><button type="button" id="cancel">やめる</button></form></dialog><dialog id="dlg"><form id="form"><div class="row"><b id="title"></b><button type="button" data-action="$('dlg').close()">閉じる</button></div><div id="fields"></div><button class="primary">保存する</button><button type="button" class="bad" id="del" data-action="removeRow()">この記録を削除</button></form></dialog><div role="status" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),today=()=>new Date(Date.now()+25200000).toISOString().slice(0,10),key='bahtpulse-locked-v2',cats=['食事・食材','住居','水道光熱・通信','移動','日用品','ジム・運動','サプリ','医療','カフェ・交際','その他','送金など','入金'],pay=['QR決済','現金','カード','振込','その他'],money=n=>'฿'+fmt(n),fmt=n=>(n/100).toLocaleString('en-US',{maximumFractionDigits:2}),sum=a=>a.reduce((s,r)=>s+r.v,0),empty=()=>({rows:[],plans:{}}),plus=(m,i)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+i,1)).toISOString().slice(0,7)
+let m=today().slice(0,7),real=empty(),sample=empty(),demo=true,storage=true,idx=-1,timer
+const db=()=>demo?sample:real
+for(let j=-5;j<=0;j++){let mo=plus(m,j);sample.plans[mo]=[7500,12000,1700,1500,600,1200,0,500,0,0].map(x=>x*100)
+;[[11,68000,0],[1,12000,1],[2,1610+j*20,1],[0,6240+j*190,1],[5,1200,1],[6,890,0],[3,1350-j*20,1],[8,1250+j*90,0],[4,460,1],[10,20000,0],[0,85,1]].forEach(([c,v,b],i)=>sample.rows.push({d:mo+'-'+String(Math.min(j?28:+today().slice(-2),i*3+1)).padStart(2,'0'),v:v*100,c,b,p:[11,1,10].includes(c)?3:0}))}
+function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2200)}
+function move(i){m=plus(m,i);render()}
+function stats(k){let rows=db().rows.filter(r=>r.d.startsWith(k)),life=rows.filter(r=>r.c<10),inc=sum(rows.filter(r=>r.c===11)),out=sum(rows.filter(r=>r.c===10)),total=sum(life);return {rows,life,inc,out,total,net:inc-total-out,need:sum(life.filter(r=>r.b))}}
+function budget(){let plans=db().plans,k=Object.keys(plans).filter(k=>k<=m).sort().pop();return plans[k]||Array(10).fill(0)}
+function render(){
+let {rows,life,inc,out,total,net,need}=stats(m),floor=budget().reduce((a,b)=>a+b,0),pct=total?Math.round(100*need/total):0
+$('mode').textContent=demo?'自分の記録へ':'ロック'
+$('hint').textContent=(demo?'見本を表示中です。記録を始める・開くには「自分の記録へ」。':'本番 ｜ 5分間操作しないとロックします。')+(!storage?' この環境では保存できません。通常のブラウザで開いてください。':'')
+$('month').textContent=m.slice(0,4)+'年 '+Number(m.slice(5))+'月'
+$('total').textContent=money(total);$('inc').textContent=inc?money(inc):'未入力';$('net').textContent=inc?(net>0?'+':'')+money(net):'—'
+$('days').textContent=life.length+'件　必須 '+pct+'%';$('arc').setAttribute('stroke-dasharray',(270.18*pct/100)+' 271')
+$('out').textContent='その他の出金（送金など） '+money(out)
+$('floor').textContent=floor?money(floor):'未設定';$('base').textContent='必須の実績　'+money(need);$('meter').style.width=(floor?Math.min(100,need*100/floor):0)+'%'
+$('tip').textContent=floor?'必須の実績は目安'+(need>floor?'より '+money(need-floor)+' 多めです。':'まであと '+money(floor-need)+' です。'):'家賃や食費など、毎月欠かせない金額を設定しましょう。'
+$('bars').innerHTML=cats.slice(0,10).map((x,c)=>[x,sum(life.filter(r=>r.c===c))]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).map(([x,v])=>'<div class="row"><span>'+x+'</span><b>'+money(v)+'</b></div><div class="line"><i style="width:'+v*100/total+'%"></i></div>').join('')||'まずは今日の一食から。'
+$('well').textContent='運動・サプリ・医療の合計　'+money(sum(life.filter(r=>r.c>=5&&r.c<=7)))
+$('list').innerHTML=rows.reverse().sort((a,b)=>b.d.localeCompare(a.d)).map(r=>'<button class="row" data-action="edit('+db().rows.indexOf(r)+')"><span>'+cats[r.c]+'<small>'+r.d.slice(5).replace('-','/')+'　'+pay[r.p]+(r.c<10?(r.b?' ・必須':' ・ゆとり'):'')+'</small></span><b>'+(r.c===11?'+':'')+money(r.v)+'</b></button>').join('')||'<p>この月の記録はありません。</p>'
+let h='<table><tr><th>月</th><th>入金</th><th>全出金</th><th>収支</th></tr>';for(let i=-5;i<=0;i++){let k=plus(m,i),s=stats(k);h+='<tr><td>'+Number(k.slice(5))+'月</td><td>'+(s.inc?fmt(s.inc):'—')+'</td><td>'+(s.rows.length?fmt(s.total+s.out):'—')+'</td><td>'+(s.inc?fmt(s.net):'—')+'</td></tr>'}$('history').innerHTML=h+'</table>'
+}
+const sel=(id,t,arr,v)=>'<label>'+t+'<select id="'+id+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'
+function show(t,h){$('title').textContent=(demo?'見本 ｜ ':'')+t;$('fields').innerHTML=h;$('del').hidden=idx<0;$('dlg').showModal();$('dlg').scrollTop=0}
+function edit(i=-1){idx=i;let r=db().rows[i]||{v:0,c:0,p:0,b:1,d:m===today().slice(0,7)?today():m+'-01'}
+show('入出金を記録','<label>金額（バーツ）<input required id="amt" type="number" inputmode="decimal" min=".01" max="999999999" step=".01" value="'+(r.v?r.v/100:'')+'"></label>'+sel('cat','費目',cats,r.c)+sel('ess','自分にとって',['ゆとり','必須'],r.b)+sel('pay','支払い・受け取り',pay,r.p)+'<label>日付<input type="date" required id="date" value="'+r.d+'"></label>')
+$('cat').onchange=()=>{$('ess').value=[0,1,2,3,4,7].includes(+$('cat').value)?1:0;$('ess').parentNode.hidden=+$('cat').value>=10};$('ess').parentNode.hidden=r.c>=10;$('amt').focus()}
+function plan(){idx=-2;show('最低生活費（月額）','<p class="sub">毎月必要な分だけ、バーツで入力。空欄はゼロ。'+m+' から次の設定月まで適用します。実際の支払いは別途記録してください。</p><div class="pair">'+budget().map((v,i)=>'<label>'+cats[i]+'<input id="b'+i+'" type="number" inputmode="decimal" min="0" step=".01" max="999999999" value="'+(v?v/100:'')+'"></label>').join('')+'</div>')}
+$('form').onsubmit=e=>{e.preventDefault();if(idx===-2)db().plans[m]=budget().map((_,i)=>Math.round($('b'+i).value*100));else{let r={v:Math.round($('amt').value*100),d:$('date').value,c:+$('cat').value,b:+$('ess').value,p:+$('pay').value};if(idx<0)db().rows.push(r);else db().rows[idx]=r;m=r.d.slice(0,7)}$('dlg').close();save()}
+function removeRow(){if(confirm('この1件を削除しますか？')){db().rows.splice(idx,1);$('dlg').close();save()}}
+let secret=null,previous=null,lockTimer,work=false,imported=null,last=0,session=0
+const random=n=>crypto.getRandomValues(new Uint8Array(n)),encode=a=>btoa(Array.from(new Uint8Array(a),b=>String.fromCharCode(b)).join('')),decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),bytes=s=>new TextEncoder().encode(s)
+async function derive(p,salt){
+ const k=await crypto.subtle.importKey('raw',bytes(p),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:decode(salt),hash:'SHA-256',iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function seal(obj,k,s){
+ const iv=random(12),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,bytes(JSON.stringify(obj)))
+ return JSON.stringify({version:2,salt:s,iv:encode(iv),cipher:encode(data)})
+}
+function valid(o){
+ const n=x=>Number.isSafeInteger(x)&&x>=0&&x<=99999999900
+ return Array.isArray(o.rows)&&o.rows.every(r=>typeof r.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&n(r.v)&&r.v&&n(r.c)&&r.c<12&&n(r.p)&&r.p<5&&[0,1].includes(r.b))&&o.plans&&o.plans.constructor===Object&&Object.entries(o.plans).every(([k,a])=>/^\d{4}-\d\d$/.test(k)&&Array.isArray(a)&&a.length===10&&a.every(n))
+}
+function resetClock(){if(!demo){last=Date.now();clearTimeout(lockTimer);lockTimer=setTimeout(lock,300000)}}
+function lock(){
+ session++;clearTimeout(lockTimer);secret=null;previous=null;real=empty();demo=true;m=today().slice(0,7)
+ $('dlg').close();$('fields').replaceChildren();$('unlock').reset();$('gate').close();render()
+}
+for(let ev of ['pointerdown','keydown','input'])document.addEventListener(ev,()=>{if(!demo&&Date.now()-last>=300000)lock();else resetClock()},true)
+document.addEventListener('visibilitychange',()=>{if(!demo&&Date.now()-last>=300000)lock()})
+window.addEventListener('pagehide',lock)
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)lock()})
+function toggleMode(raw=null){
+ if(!demo)return lock()
+ if(!storage)return alert('保存できません。HTTPSの通常ブラウザをお使いください。')
+ let old=localStorage.getItem(key)
+ if(raw&&old)return alert('記録があるため上書きしません。復元は新しいブラウザでお試しください。')
+ imported=raw;previous=old
+ let fresh=!old&&!raw
+ $('gt').textContent=raw?'暗号化した控えを復元':fresh?'合言葉を作成':'自分の記録を開く'
+ $('desc').textContent=fresh?'他で使っていない長い合言葉（12文字以上）を決めてください。忘れると復旧できません。':'保存時の合言葉を入力してください。'
+ $('repeat').hidden=!fresh;$('err').textContent='';$('unlock').reset();$('gate').showModal()
+}
+$('cancel').onclick=()=>$('gate').close()
+$('gate').onclose=()=>{$('unlock').reset();session++}
+$('unlock').onsubmit=async e=>{
+ e.preventDefault()
+ const p=$('pw').value,raw=imported||previous,t=session
+ if(!raw&&(p.trim().length<12||p!==$('pw2').value))return $('err').textContent='12文字以上で同じ合言葉を2回入力してください。'
+ $('go').disabled=true
+ try{
+ const env=raw?JSON.parse(raw):{salt:encode(random(16)),version:2}
+ if(env.version!==2||decode(env.salt).length!==16)throw Error()
+ const k=await derive(p,env.salt)
+ let obj=raw?JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(env.iv)},k,decode(env.cipher)))):empty()
+ if(!valid(obj))throw Error()
+ const next=raw||await seal(obj,k,env.salt)
+ if(session!==t||!$('gate').open)return
+ if(localStorage.getItem(key)!==previous)throw Error()
+ if(!previous)localStorage.setItem(key,next)
+ previous=next;secret=k;real=obj;demo=false;m=today().slice(0,7);$('gate').close();render();resetClock()
+ }catch{$('err').textContent='開けません。合言葉、控えの形式、保存容量をご確認ください。'}
+ finally{$('go').disabled=false}
+}
+async function save(){
+ if(demo){render();return toast('見本に反映しました')}
+ const k=secret,old=previous;work=true
+ try{
+ let next=await seal(real,k,JSON.parse(old).salt)
+ if(localStorage.getItem(key)!==old)throw Error()
+ localStorage.setItem(key,next)
+ if(secret===k){previous=next;render();toast('暗号化して保存しました')}
+ }catch{lock();alert('変更を保存できません。空き容量や別タブの操作を確認してください。')}
+ finally{work=false}
+}
+function backup(){
+ if(demo)return alert('先に自分の記録を開いてください。')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([previous],{type:'application/json'}));a.download='BahtPulse-v2-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!demo||f.size>8000000)return alert('ロックした状態で8MB以下の暗号化した控えを選んでください。');toggleMode(await f.text())}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('button')?.dataset.action
+ if(!a||work)return
+ if(/^edit\(\d+\)$/.test(a))return edit(+a.slice(5,-1))
+ const actions={'edit()':()=>edit(),'toggleMode()':()=>toggleMode(),'move(-1)':()=>move(-1),'move(1)':()=>move(1),'plan()':plan,'backup()':backup,"document.getElementById('file').click()":()=>$('file').click(),"$('dlg').close()":()=>$('dlg').close(),'removeRow()':removeRow,wipe:()=>{if(prompt('本版の記録をすべて削除します。復旧できません。続ける場合は「削除」と入力してください。')==='削除'){localStorage.removeItem(key);lock();toast('端末内の記録を削除しました')}}}
+ if(Object.hasOwn(actions,a))actions[a]()
+})
+try{if(!window.crypto?.subtle)throw Error();localStorage.setItem(key+'test','1');localStorage.removeItem(key+'test')}catch{storage=false}
+render()
+
+</script></html>
